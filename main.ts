@@ -1,9 +1,10 @@
-/* Copyright (c) 2025 MTHS All rights reserved
+/* Copyright (c) 2020 MTHS All rights reserved
  *
  * Created by: Kyphong Pham
- * Created on: Oct 2025
- * This program reads in the amount of light.
+ * Created on: Sep 2025
+ * This program turns on neopixels according to light level
 */
+
 
 //variables
 let amountOfLight: number
@@ -19,7 +20,7 @@ neopixelStrip.setPixelColor(3, neopixel.colors(NeoPixelColors.Black))
 neopixelStrip.show()
 basic.showIcon(IconNames.Happy)
 
-// light up leds
+// light up Neopixels
 input.onButtonPressed(Button.A, function () {
     // get light level
     amountOfLight = input.lightLevel()
@@ -29,28 +30,28 @@ input.onButtonPressed(Button.A, function () {
     basic.showNumber(amountOfLight)
 
     if (amountOfLight <= 51) {
-        // show nothing
+        // no lights
     }
 
-    // light up 1 led
+    // light up 1 neopixel
     if (amountOfLight > 52) {
         neopixelStrip.setPixelColor(0, neopixel.colors(NeoPixelColors.White))
     }
 
-    // light up 2 leds
+    // light up 2 neopixels
     if (amountOfLight > 104) {
         neopixelStrip.setPixelColor(0, neopixel.colors(NeoPixelColors.White))
         neopixelStrip.setPixelColor(1, neopixel.colors(NeoPixelColors.White))
     }
 
-    // light up 3 leds
+    // light up 3 neopixels 
     if (amountOfLight > 156) {
         neopixelStrip.setPixelColor(0, neopixel.colors(NeoPixelColors.White))
         neopixelStrip.setPixelColor(1, neopixel.colors(NeoPixelColors.White))
         neopixelStrip.setPixelColor(2, neopixel.colors(NeoPixelColors.White))
     }
 
-    // light up 4 leds
+    // light up 4 neopixels 
     if (amountOfLight > 208) {
         neopixelStrip.setPixelColor(0, neopixel.colors(NeoPixelColors.White))
         neopixelStrip.setPixelColor(1, neopixel.colors(NeoPixelColors.White))
@@ -59,7 +60,7 @@ input.onButtonPressed(Button.A, function () {
     }
 
     neopixelStrip.show()
-    basic.pause(2000)
+    basic.pause(3000)
     neopixelStrip.setPixelColor(0, neopixel.colors(NeoPixelColors.Black))
     neopixelStrip.setPixelColor(1, neopixel.colors(NeoPixelColors.Black))
     neopixelStrip.setPixelColor(2, neopixel.colors(NeoPixelColors.Black))
